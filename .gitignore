@@ -1,0 +1,10 @@
+__pycache__
+.env
+data
+*.log
+logs
+resumes
+*.pdf
+matched_jobs.json
+parsed_resumes.json
+

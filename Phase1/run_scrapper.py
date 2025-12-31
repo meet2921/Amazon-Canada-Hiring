@@ -1,0 +1,7 @@
+#run_scrapper.py
+from scheduler.job_scheduler import start_scheduler
+
+if __name__ == "__main__":
+    start_scheduler()
+
+
