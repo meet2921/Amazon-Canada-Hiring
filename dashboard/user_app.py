@@ -353,7 +353,3 @@ components.html(cards_html, height=900, scrolling=True)
 
 
 render_footer()
-
-render_footer()
-import psycopg2
-import smtplib
