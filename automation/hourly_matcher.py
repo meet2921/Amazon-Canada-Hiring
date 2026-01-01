@@ -98,6 +98,17 @@ def hourly_match():
             for job in matches:
                 job_id = job["job_id"]
 
+                # 🔒 GLOBAL JOB DEDUPE
+                cur.execute(
+                    "SELECT processed FROM amazon_jobs WHERE job_id = %s",
+                    (job_id,)
+                )
+                row = cur.fetchone()
+
+                if row and row[0] is True:
+                    continue
+
+                # 🔒 PER-USER DEDUPE
                 if alert_already_sent(cur, email, job_id):
                     continue
 
@@ -121,6 +132,8 @@ def hourly_match():
                         job["match_score"]
                     )
 
+                    save_alert(cur, email, job_id, job["match_score"])
+                    # Mark globally processed ONLY ONCE
                     mark_job_processed(cur, job_id)
                     conn.commit()
 
